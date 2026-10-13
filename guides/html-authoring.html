@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML authoring guide</title>
+  <link rel="stylesheet" href="../styles/standalone.css">
+</head>
+<body class="prose">
+  <header>
+    <h1>HTML authoring guide</h1>
+    <p>
+      House rules for hand-written HTML: study material in <code>materials/</code>,
+      readmes, and standalone notes.
+      HTML replaces Markdown as the default authoring format.
+      These rules keep the source as easy to read and edit as Markdown,
+      and the rendered page easy to read for long stretches.
+    </p>
+  </header>
+  <main>
+
+    <!-- == Where things live == -->
+    <section id="where">
+      <h2>Where things live</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>What</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>~/workspace/code/global/styles/</code></td>
+              <td>Shared CSS: tokens, prose, shell, print, standalone.</td>
+            </tr>
+            <tr>
+              <td><code>~/workspace/code/global/templates/standalone.html</code></td>
+              <td>Starter file for any standalone note or readme.</td>
+            </tr>
+            <tr>
+              <td><code>~/workspace/code/materials/pages/</code></td>
+              <td>Study pages, split into chapters and section fragments.</td>
+            </tr>
+            <tr>
+              <td><code>~/workspace/code/materials/common/fragments/</code></td>
+              <td>Reusable content fragments, included from any section.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Standalone files link the hosted stylesheet
+        <code>https://materials.anandmoghan.me/global/styles/standalone.css</code>,
+        or a relative path to <code>global/styles/standalone.css</code> when working offline.
+        Never copy the CSS into a file.
+      </p>
+      <p>
+        <code>CLAUDE.md</code> files stay Markdown, because Claude Code reads them by name.
+        Everything else new is HTML.
+      </p>
+    </section>
+
+    <!-- == Source formatting == -->
+    <section id="source">
+      <h2>Source formatting</h2>
+      <ul>
+        <li>Indent with 2 spaces, never tabs.</li>
+        <li>
+          Wrap markup at 80 columns.
+          A prose line holding one sentence may run to about 100 characters.
+        </li>
+        <li>
+          Put every block element on its own line:
+          <code>section</code>, <code>h2</code>, <code>p</code>, <code>ul</code>,
+          <code>li</code> with nested blocks, <code>table</code>, <code>tr</code>,
+          <code>figure</code>, <code>div</code>.
+        </li>
+        <li>
+          Keep inline elements inside running text:
+          <code>a</code>, <code>em</code>, <code>strong</code>, <code>code</code>,
+          <code>span</code>.
+          Adding whitespace around them changes the rendered output.
+        </li>
+        <li>
+          Inside a <code>p</code> or <code>li</code>, write one sentence per line
+          (semantic line breaks).
+          Browsers render the break as a space, and diffs stay small.
+        </li>
+        <li>Keep every closing tag. Lowercase tags and attributes, double-quoted values.</li>
+        <li>Attribute order: <code>id</code>, <code>class</code>, then the rest.</li>
+        <li>No <code>style=""</code> attributes and no <code>&lt;style&gt;</code> blocks in content.</li>
+        <li>
+          Mark major regions with a comment: <code>&lt;!-- == Name == --&gt;</code>.
+        </li>
+        <li>
+          Escape <code>&amp;lt;</code>, <code>&amp;gt;</code> and <code>&amp;amp;</code>
+          in prose, maths and code.
+        </li>
+      </ul>
+    </section>
+
+    <!-- == Structure == -->
+    <section id="structure">
+      <h2>Structure: pages, chapters, sections</h2>
+      <p>
+        A page is a folder in <code>materials/pages/&lt;slug&gt;/</code> with a
+        <code>page.json</code> listing its chapter folders in reading order.
+        A page may have one chapter or many.
+      </p>
+      <p>
+        A chapter is a folder with a <code>chapter.json</code> (<code>title</code>,
+        optional <code>summary</code>) and section fragments named
+        <code>10-name.html</code>, <code>20-name.html</code>, and so on.
+        Leave gaps of 10 so new sections can slot in.
+      </p>
+      <p>A section fragment has exactly this shape:</p>
+      <pre><code>&lt;section id="flow-matching"&gt;
+  &lt;h2&gt;Flow matching&lt;/h2&gt;
+  &lt;p&gt;
+    One sentence per line.
+    Another sentence.
+  &lt;/p&gt;
+  &lt;h3 id="cfg"&gt;Classifier-free guidance&lt;/h3&gt;
+  ...
+&lt;/section&gt;</code></pre>
+      <ul>
+        <li>One <code>h2</code> per section. Use <code>h3</code> for subsections, never skip a level.</li>
+        <li>Section ids are kebab-case and unique within the page.</li>
+        <li>
+          Aim for 1 to 2 printed A4 pages per section.
+          A longer topic becomes two sections, or its own chapter.
+        </li>
+        <li>
+          When a block (a definition, an equation set, a comparison table) will appear in more
+          than one page, move it to <code>common/fragments/&lt;topic&gt;/&lt;name&gt;.html</code>
+          and include it with
+          <code>&lt;!-- @include common/fragments/&lt;topic&gt;/&lt;name&gt;.html --&gt;</code>.
+          A fragment holds no <code>section</code> or <code>h2</code> of its own;
+          it starts at <code>h3</code> or below.
+        </li>
+      </ul>
+    </section>
+
+    <!-- == Components == -->
+    <section id="components">
+      <h2>Components</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Markup</th>
+              <th>Use for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>div.callout.callout--note</code></td>
+              <td>A neutral aside.</td>
+            </tr>
+            <tr>
+              <td><code>div.callout.callout--warn</code></td>
+              <td>A trap, misconception or common error.</td>
+            </tr>
+            <tr>
+              <td><code>div.callout.callout--say</code></td>
+              <td>"In the interview, say:" one or two crisp sentences.</td>
+            </tr>
+            <tr>
+              <td><code>div.callout.callout--inference</code></td>
+              <td>A block of labelled design opinion, not sourced fact.</td>
+            </tr>
+            <tr>
+              <td><code>span.tag.tag--confirmed</code>, <code>--reported</code>, <code>--inference</code></td>
+              <td>Inline grounding labels on a claim.</td>
+            </tr>
+            <tr>
+              <td><code>div.table-wrap &gt; table</code></td>
+              <td>Every table. Add <code>class="wide"</code> on the wrapper for wide tables.</td>
+            </tr>
+            <tr>
+              <td><code>div.cols-2</code></td>
+              <td>Two side-by-side blocks; collapses on mobile.</td>
+            </tr>
+            <tr>
+              <td><code>details &gt; summary</code></td>
+              <td>Optional depth: derivations, long lists, worked answers.</td>
+            </tr>
+            <tr>
+              <td><code>figure &gt; figcaption</code></td>
+              <td>Diagrams (inline SVG or <code>pre</code> ASCII) with a caption.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A callout always opens with a <code>strong</code> label, then block content:</p>
+      <pre><code>&lt;div class="callout callout--say"&gt;
+  &lt;strong&gt;In the interview, say:&lt;/strong&gt;
+  &lt;p&gt;
+    Flow matching is the acoustic renderer on top of an AR content model.
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <!-- == Maths == -->
+    <section id="maths">
+      <h2>Maths</h2>
+      <ul>
+        <li>
+          Inline: <code>\( \sigma_i \)</code>.
+          Display: <code>\[ ... \]</code> on its own line.
+          The materials build renders both with KaTeX at build time.
+          <code>$$...$$</code> and <code>$...$</code> also work, but prefer the backslash forms
+          so a dollar sign never turns into maths.
+        </li>
+        <li>
+          Use display maths for anything with a fraction, sum, integral, matrix, or stacked
+          scripts, and for definitions and results.
+          Keep inline maths to short symbols inside a sentence.
+        </li>
+        <li>
+          Greek letters and operators always go through KaTeX:
+          <code>\( \lambda_{\max} \)</code>, <code>\( X^\top \)</code>,
+          <code>\( \operatorname{rank}(X) \)</code>, <code>\( \|v\| \)</code>.
+          Never ASCII maths inside <code>code</code>.
+        </li>
+        <li>
+          Real code identifiers and shell snippets stay in <code>code</code>.
+        </li>
+        <li>Write <code>&amp;lt;</code> for a less-than sign inside maths.</li>
+        <li>
+          Standalone files load KaTeX auto-render from the template, so the same delimiters work.
+        </li>
+      </ul>
+    </section>
+
+    <!-- == Writing == -->
+    <section id="writing">
+      <h2>Writing style</h2>
+      <ul>
+        <li>Concise, active voice, concrete language. 15 to 20 words per sentence on average.</li>
+        <li>One topic per paragraph, 2 to 5 sentences.</li>
+        <li>Skimmable first: lead with the claim, then the support. Prefer tables for comparisons.</li>
+        <li>No em dashes. Use a period, semicolon, colon, parentheses or comma.</li>
+        <li>
+          Grounding: label claims <span class="tag tag--confirmed">Confirmed</span>,
+          <span class="tag tag--reported">Reported</span> or
+          <span class="tag tag--inference">Inference</span> when the source quality varies.
+          Never invent a number, quote or citation.
+        </li>
+      </ul>
+    </section>
+
+    <!-- == Reading typography == -->
+    <section id="typography">
+      <h2>Reading typography (already in the CSS)</h2>
+      <p>For reference, so new styles stay consistent:</p>
+      <ul>
+        <li>One column width that grows with the screen (44rem to 64rem), shared by prose, tables, code, figures and cards.</li>
+        <li>Body Literata at 1rem of a 17px root, line height 1.65, paragraph spacing about 1em.</li>
+        <li>Headings in Nunito Sans 800, about a 1.25 scale ratio.</li>
+        <li>Body contrast 7:1 target, 4.5:1 minimum, in both light and dark themes.</li>
+        <li>Relative units only; the page must survive 200% zoom without horizontal scroll.</li>
+        <li>Print: A4 portrait, 10.5pt, no breaks inside tables, figures or callouts.</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>
