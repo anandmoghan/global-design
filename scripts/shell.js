@@ -1,8 +1,7 @@
-/* Shell behaviour: sidebar tabs, scrollspy, mobile drawer, theme toggle. No dependencies. */
+/* Shell behaviour: scrollspy, mobile drawer, theme toggle. No dependencies. */
 (function () {
   "use strict";
 
-  var TAB_KEY = "materials:sidebar-tab";
   var THEME_KEY = "materials:theme";
 
   function readStore(key) {
@@ -49,60 +48,9 @@
     });
   }
 
-  function initTabs() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs [data-tab]"));
-    var panels = Array.prototype.slice.call(document.querySelectorAll(".tabpanel[data-panel]"));
-    if (!tabs.length) return;
-
-    function select(name, focus) {
-      tabs.forEach(function (tab) {
-        var on = tab.getAttribute("data-tab") === name;
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-        tab.tabIndex = on ? 0 : -1;
-        if (on && focus) tab.focus();
-      });
-      panels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-panel") !== name;
-      });
-    }
-
-    /* A tab with no links (e.g. Sections on the home or a landing page) is not worth showing. */
-    function hasLinks(name) {
-      return panels.some(function (panel) {
-        return panel.getAttribute("data-panel") === name && panel.querySelector("a");
-      });
-    }
-
-    var names = tabs.map(function (tab) { return tab.getAttribute("data-tab"); });
-    var saved = readStore(TAB_KEY);
-    var initial = names.indexOf(saved) >= 0 && hasLinks(saved) ? saved : null;
-    if (!initial) {
-      /* Fall back to the first tab that has content, in tab order (Sections, Chapters, Pages). */
-      initial = names.filter(hasLinks)[0] || names[0];
-    }
-    select(initial, false);
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        var name = tab.getAttribute("data-tab");
-        select(name, false);
-        writeStore(TAB_KEY, name);
-      });
-      tab.addEventListener("keydown", function (event) {
-        var delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (!delta) return;
-        event.preventDefault();
-        var next = tabs[(index + delta + tabs.length) % tabs.length];
-        var name = next.getAttribute("data-tab");
-        select(name, true);
-        writeStore(TAB_KEY, name);
-      });
-    });
-  }
-
   function initScrollspy() {
     var links = Array.prototype.slice.call(
-      document.querySelectorAll('.tabpanel[data-panel="sections"] a[href^="#"]')
+      document.querySelectorAll('.pane a[href^="#"]')
     );
     if (!links.length) return;
 
@@ -194,7 +142,6 @@
 
   function init() {
     initTheme();
-    initTabs();
     initScrollspy();
     initDrawer();
   }

@@ -266,6 +266,12 @@ html {
   margin-bottom: 1em;
 }
 
+/* KaTeX's hidden MathML copy is position: absolute. Anchor it to its formula so that, inside a
+   sideways-scrolling table or display block, it cannot widen the page at phone width. */
+.prose .katex {
+  position: relative;
+}
+
 /* Callouts: a plain card. Variants differ only by the 3px left rule and the label colour. */
 .callout {
   --callout-accent: var(--muted);
@@ -406,4 +412,99 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .prose summary::before { transition: none; }
+}
+
+/* Block diagrams: inline SVG inside figure.diagram.
+   Shapes use classes only, never hard-coded colours, so diagrams follow the theme and
+   print cleanly. Coordinates are in a viewBox; width scales to the column.
+   Classes: d-box (neutral block), d-box--accent (the component being discussed),
+   d-box--muted (optional/external), d-group (dashed container), d-text, d-text--small,
+   d-text--muted, d-arrow (line with marker-end="url(#arrow)"), d-arrow--dashed,
+   d-lane (timeline lane background). Define the arrow marker once per svg:
+   <defs><marker id="arrow" ...><path class="d-arrowhead" .../></marker></defs> */
+.prose figure.diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: var(--space-4);
+  margin: var(--space-5) auto;
+}
+
+.prose figure.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.prose .diagram .d-box {
+  fill: var(--surface);
+  stroke: var(--fg);
+  stroke-width: 1.25;
+}
+
+.prose .diagram .d-box--accent {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.prose .diagram .d-box--muted {
+  fill: var(--subtle);
+  stroke: var(--border);
+}
+
+.prose .diagram .d-group {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.prose .diagram .d-lane {
+  fill: var(--subtle);
+  stroke: none;
+}
+
+.prose .diagram .d-text {
+  fill: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prose .diagram .d-text--small {
+  fill: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.prose .diagram .d-text--muted {
+  fill: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.prose .diagram .d-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.prose .diagram .d-arrow--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.prose .diagram .d-arrowhead {
+  fill: var(--muted);
+}
+
+@media print {
+  .prose figure.diagram {
+    break-inside: avoid;
+    border-color: #999;
+  }
 }

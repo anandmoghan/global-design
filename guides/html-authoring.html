@@ -189,7 +189,7 @@
             </tr>
             <tr>
               <td><code>figure &gt; figcaption</code></td>
-              <td>Diagrams (inline SVG or <code>pre</code> ASCII) with a caption.</td>
+              <td>Figures with a caption; diagrams use <code>figure.diagram</code> (see Diagrams).</td>
             </tr>
           </tbody>
         </table>
@@ -201,6 +201,42 @@
     Flow matching is the acoustic renderer on top of an AR content model.
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
+    </section>
+
+    <!-- == Diagrams == -->
+    <section id="diagrams">
+      <h2>Diagrams</h2>
+      <p>
+        Draw architecture and pipeline diagrams as inline SVG inside
+        <code>figure.diagram</code>, never as images or ASCII art.
+        Start from <code>materials/common/components/diagram-pipeline.html</code>.
+      </p>
+      <ul>
+        <li>
+          Style with classes only: <code>d-box</code>, <code>d-box--accent</code>,
+          <code>d-box--muted</code>, <code>d-group</code>, <code>d-lane</code>,
+          <code>d-text</code>, <code>d-text--small</code>, <code>d-text--muted</code>,
+          <code>d-arrow</code>, <code>d-arrow--dashed</code>, <code>d-arrowhead</code>.
+          No <code>fill</code> or <code>stroke</code> colours in the markup, so diagrams follow
+          light, dark and print.
+        </li>
+        <li>
+          <code>viewBox</code> width 720; boxes 120 to 160 wide and 44 tall with
+          <code>rx="8"</code>; at least 24 px between boxes; labels short enough to fit.
+        </li>
+        <li>At most one <code>d-box--accent</code>: the component the section is about.</li>
+        <li>
+          Every <code>svg</code> gets <code>role="img"</code> and an <code>aria-label</code>;
+          every <code>marker</code> id is unique on the page (prefix it with the section id).
+        </li>
+        <li>
+          Show the real mechanism: data flow direction, what crosses each arrow (label it),
+          and where streaming or feedback happens (dashed arrows).
+          Timelines (streams, chunks, frames) use horizontal <code>d-lane</code> rows with time
+          running left to right.
+        </li>
+        <li>Always add a <code>figcaption</code> that states what the diagram shows.</li>
+      </ul>
     </section>
 
     <!-- == Maths == -->
