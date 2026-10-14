@@ -133,6 +133,18 @@
   border-radius: var(--radius-panel);
 }
 
+/* Compact field for toolbars; keeps 1rem text on phones so iOS does not zoom. */
+.field--sm {
+  min-height: 2rem;
+  padding: 0.2rem 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .field--sm {
+    font-size: var(--text-sm);
+  }
+}
+
 .field::placeholder {
   color: color-mix(in srgb, var(--muted) 80%, transparent);
 }
