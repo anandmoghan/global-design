@@ -60,6 +60,18 @@ html {
   list-style: none;
 }
 
+.prose ol {
+  list-style: decimal;
+}
+
+.prose ol ol {
+  list-style: lower-alpha;
+}
+
+.prose ol ol ol {
+  list-style: lower-roman;
+}
+
 .prose ul > li {
   position: relative;
 }
@@ -260,10 +272,22 @@ html {
 .prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25em 0;
+  /* Extra room above and below so a display equation stands apart from the prose. */
+  padding: 0.75em 0;
   /* Block margins only: the shell centres blocks with auto inline margins. */
-  margin-top: 1em;
-  margin-bottom: 1em;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+/* Consecutive display equations share one small gap instead of two full margins. */
+.prose .katex-display:has(+ .katex-display) {
+  margin-bottom: 0;
+  padding-bottom: 0.5em;
+}
+
+.prose .katex-display + .katex-display {
+  margin-top: 0;
+  padding-top: 0.5em;
 }
 
 /* KaTeX's hidden MathML copy is position: absolute. Anchor it to its formula so that, inside a
@@ -420,12 +444,13 @@ html {
    Classes: d-box (neutral block), d-box--accent (the component being discussed),
    d-box--muted (optional/external), d-group (dashed container), d-text, d-text--small,
    d-text--muted, d-arrow (line with marker-end="url(#arrow)"), d-arrow--dashed,
-   d-lane (timeline lane background). Define the arrow marker once per svg:
+   d-lane (timeline lane background), d-sub / d-sup (subscript / superscript tspan, see the
+   guide: shift with dy and undo the shift on the next tspan). Define the arrow marker once per svg:
    <defs><marker id="arrow" ...><path class="d-arrowhead" .../></marker></defs> */
 .prose figure.diagram {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-panel);
   padding: var(--space-4);
   margin: var(--space-5) auto;
 }
@@ -486,6 +511,11 @@ html {
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 400;
+}
+
+.prose .diagram .d-sub,
+.prose .diagram .d-sup {
+  font-size: 0.75em;
 }
 
 .prose .diagram .d-arrow {
