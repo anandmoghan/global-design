@@ -33,7 +33,10 @@
           <tbody>
             <tr>
               <td><code>~/workspace/code/global/styles/</code></td>
-              <td>Shared CSS: tokens, prose, shell, print, standalone, ui (buttons, chips, badges, cards).</td>
+              <td>
+                Shared CSS: tokens, prose, shell, print, standalone, ui (buttons, chips, badges, cards),
+                app (app shell and components, see App components).
+              </td>
             </tr>
             <tr>
               <td><code>~/workspace/code/global/templates/standalone.html</code></td>
@@ -253,6 +256,124 @@
     Flow matching is the acoustic renderer on top of an AR content model.
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
+    </section>
+
+    <!-- == App components == -->
+    <section id="app-components">
+      <h2>App components</h2>
+      <p>
+        Apps (the family app, wealth, expense, time, ladder, admin and the rest under
+        <code>/apps</code>) share one design, taken from the family app.
+        Its components live in <code>app.css</code>, loaded after <code>tokens.css</code>
+        and <code>ui.css</code>.
+        Documents do not need it.
+      </p>
+      <p>
+        The app root carries <code>.app</code> and one <code>.domain-&lt;name&gt;</code>.
+        <code>.app</code> switches to the rounder app radii, makes every <code>.btn</code> a pill,
+        and fills <code>.btn--primary</code> and the active <code>.chip</code> with the area colour.
+        <code>.domain-&lt;name&gt;</code> points <code>--domain</code> and <code>--accent</code> at
+        that area's colour token.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Markup</th>
+              <th>Use for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.app</code></td>
+              <td>Root of an app surface: app radii, UI font, page background.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>.domain-</code> + <code>home</code>, <code>health</code>, <code>shopping</code>,
+                <code>style</code>, <code>updates</code>, <code>fitness</code>, <code>parenting</code>,
+                <code>wealth</code>, <code>expense</code>, <code>time</code>, <code>share</code>,
+                <code>ladder</code>, <code>materials</code>, <code>admin</code>
+              </td>
+              <td>Area accent for everything inside: header icon, active tab, badges, focus rings.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>header.app-header &gt; .app-header__inner</code> with
+                <code>__start</code>, <code>__parent</code>, <code>__sep</code>,
+                <code>__title</code>, <code>__actions</code>
+              </td>
+              <td>Sticky, blurred top bar below the safe-area inset: area icon and title, actions on the right.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>nav.tab-bar &gt; ul.tab-bar__list &gt; li.tab-bar__item &gt; a.tab-bar__link</code>
+                with <code>.tab-bar__icon</code>, <code>.tab-bar__label</code>, <code>.tab-bar__dot</code>
+              </td>
+              <td>
+                Fixed bottom tabs with safe-area padding; a floating pill from 1024px.
+                Mark the active link <code>aria-current="page"</code>.
+                <code>.tab-bar--dense</code> for more than five tabs,
+                <code>.tab-bar__link--tinted</code> plus a <code>.domain-&lt;name&gt;</code> for a link into another area.
+              </td>
+            </tr>
+            <tr>
+              <td><code>.with-tab-bar</code></td>
+              <td>On the page body, so the last row clears the tab bar.</td>
+            </tr>
+            <tr>
+              <td><code>.card--flush</code>, <code>.card--compact</code></td>
+              <td>A <code>.card</code> without padding (images, lists, tables) or with list-row padding.</td>
+            </tr>
+            <tr>
+              <td><code>.icon-tile</code>, <code>.icon-tile--lg</code></td>
+              <td>Rounded square tinted in the area colour, holding a 20px icon.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>.field</code> on <code>input</code>, <code>select</code>, <code>textarea</code>;
+                <code>.field-label</code>, <code>.field-hint</code>, <code>.field-error</code>
+              </td>
+              <td>
+                Form controls: 44px tall, 1rem text (no iOS zoom), area-coloured focus ring.
+                Set <code>aria-invalid="true"</code> for a red border.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>.badge--success</code>, <code>--destructive</code>, <code>--gold</code>,
+                <code>--domain</code>; <code>.badge__dot</code>
+              </td>
+              <td>More <code>.badge</code> tones, and a pulsing dot for live states.</td>
+            </tr>
+            <tr>
+              <td><code>.btn--soft</code>, <code>.btn--danger</code></td>
+              <td>Quiet action tinted in the area colour; destructive action outlined in red.</td>
+            </tr>
+            <tr>
+              <td><code>.skeleton</code></td>
+              <td>Shimmering placeholder block while data loads; size it with width and height.</td>
+            </tr>
+            <tr>
+              <td><code>.btn-spinner</code></td>
+              <td>
+                Spinner before the busy label of a disabled button ("Saving...").
+                Every async button shows one from the first tap until it finishes.
+              </td>
+            </tr>
+            <tr>
+              <td><code>.nav-progress &gt; .nav-progress__bar</code> (<code>.is-running</code>, <code>.is-done</code>)</td>
+              <td>Thin top bar in the area colour while a navigation is in flight.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        App rules: mobile first at 390px, 44px tap targets, no horizontal page scroll,
+        light and dark, sentence case, no all-caps labels.
+        New area colours go in <code>tokens.css</code> (light and dark) with a matching
+        <code>.domain-&lt;name&gt;</code> in <code>app.css</code>.
+      </p>
     </section>
 
     <!-- == Diagrams == -->
