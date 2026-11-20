@@ -187,12 +187,12 @@ body.nt {
   box-sizing: border-box;
 }
 
-.nt a {
+:where(.nt) a {
   color: inherit;
   text-decoration: none;
 }
 
-.nt button {
+:where(.nt) button {
   font: inherit;
   color: inherit;
   cursor: pointer;
