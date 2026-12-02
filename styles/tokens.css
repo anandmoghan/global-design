@@ -151,7 +151,7 @@
 
 /* Scrollbars: thin, themed, on the page and on every overflow element. The standard
    properties cover Firefox and current Chrome; the ::-webkit rules cover Safari. The
-   2px transparent border floats the thumb off the edge. */
+   1px transparent border floats the thumb off the edge. */
 html {
   scrollbar-gutter: stable;
 }
@@ -162,20 +162,20 @@ html {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-  background: var(--scroll-track);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--scroll-thumb);
   background-clip: padding-box;
-  border: 2px solid transparent;
-  border-radius: var(--r);
+  border: 1px solid transparent;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -183,13 +183,10 @@ html {
   background-clip: padding-box;
 }
 
-/* Inside panels, sheets and code the bar is a little thinner. */
-pre::-webkit-scrollbar,
-.sheet::-webkit-scrollbar,
-.table-wrap::-webkit-scrollbar,
-.rt-wrap::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Scroll panels keep a stable gutter, so the bar sits beside the content, never over it,
+   and content does not shift when the bar appears. */
+:where(pre, .sheet, .table-wrap, .rt-wrap, .scrolly, [data-scroll], .pane) {
+  scrollbar-gutter: stable;
 }
 
 /* .scroll-bare: scrolls (swipe, trackpad, shift + wheel) with no visible bar. Use only

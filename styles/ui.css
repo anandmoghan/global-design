@@ -217,6 +217,7 @@ button:disabled,
   display: flex;
   overflow-x: auto;
   border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--s-5);
 }
 
 .tabs [role="tab"],
