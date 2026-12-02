@@ -353,6 +353,45 @@ button:disabled,
   padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--s-4));
 }
 
+/* Desktop: the bar floats above the page as a centred strip, icon beside label, with the
+   float shadow (it sits over content). Phones keep the full-width bar at the bottom edge. */
+@media (min-width: 64rem) {
+  .tbar {
+    left: 50%;
+    right: auto;
+    bottom: var(--s-5);
+    padding: 0 var(--s-2);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r);
+    box-shadow: var(--shadow-float);
+    transform: translateX(-50%);
+  }
+
+  .tbar__list {
+    max-width: none;
+  }
+
+  .tbar__item {
+    flex: none;
+  }
+
+  .tbar__link {
+    flex-direction: row;
+    gap: var(--s-2);
+    min-height: 3rem;
+    padding: 0 var(--s-4);
+    font-size: var(--t-sm);
+  }
+
+  .tbar__link[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--accent-fill);
+  }
+
+  .with-tab-bar {
+    padding-bottom: calc(3rem + var(--s-5) + var(--s-6));
+  }
+}
+
 /* == Fields: .field wraps a label (.fl), a control (.inp) and optional .hint or .err.
    .inp is the text input, select.inp and textarea.inp. 16px text so iOS does not zoom. == */
 
