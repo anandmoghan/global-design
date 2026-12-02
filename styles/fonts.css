@@ -1,12 +1,14 @@
 /* Self-hosted fonts (latin subset), files in ../fonts. Versions: @fontsource-variable/newsreader 5.3.0,
    @fontsource-variable/hanken-grotesk 5.3.0, @fontsource/ibm-plex-mono 5.3.0. All SIL OFL 1.1
    (licences beside the files). Load before tokens.css. The URLs are relative, so the file works
-   from global.anandmoghan.me and from a synced copy (public/global/styles, public/global/fonts). */
+   from global.anandmoghan.me and from a synced copy (public/global/styles, public/global/fonts).
+   Newsreader is declared for weights 400 to 500 only: any bold request on serif text clamps to 500,
+   because the serif never looks right heavier than that. */
 
 @font-face {
   font-family: "Newsreader";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 500;
   font-display: swap;
   src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2");
 }
@@ -14,7 +16,7 @@
 @font-face {
   font-family: "Newsreader";
   font-style: italic;
-  font-weight: 200 800;
+  font-weight: 400 500;
   font-display: swap;
   src: url("../fonts/newsreader-latin-wght-italic.woff2") format("woff2");
 }
