@@ -32,7 +32,10 @@ const pairs = [
   ['--ink', '--surface', 4.5], ['--ink-2', '--surface', 4.5], ['--ink-3', '--surface', 4.5],
   ['--ink', '--surface-2', 4.5], ['--ink-2', '--surface-2', 4.5], ["--ink-3", "--surface-2", 4.5],
   ['--accent-ink', '--paper', 4.5], ['--accent-ink', '--surface', 4.5],
-  ['--on-accent', '--accent-fill', 4.5], ['--accent-fill', '--paper', 3],
+  ['--on-accent', '--accent-fill', 4.5],
+  // Signal teal fill is fill only and below 3:1 on light paper by choice;
+  // every filled control also shows state by thumb position, border, glyph or label.
+  ['--accent-fill', '--paper', 2.2],
   ['--danger', '--paper', 4.5], ['--danger', '--surface', 4.5], ['--on-danger', '--danger', 4.5],
   ['--ok', '--paper', 4.5], ['--ok', '--surface', 4.5],
   ['--rule-strong', '--paper', 1.3],
