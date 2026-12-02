@@ -778,6 +778,13 @@ button.card:hover {
   border-color: var(--ink-3);
 }
 
+/* A card that is a selectable button or link marks the selected one with aria-pressed or aria-current. */
+.card[aria-pressed="true"],
+.card[aria-current="true"] {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
+
 /* Flush: no padding, clipped corners, for a card that holds an image, a list or a table.
    The clip sits at zero specificity so an overflow utility wins. */
 .card--flush {
