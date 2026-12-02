@@ -217,6 +217,34 @@ button.card:active {
   transform: scale(0.98);
 }
 
+/* Item box: a list item (asset, holding, account) with a faint chestnut tint from --parenting,
+   so rows read as items on the page. Add --interactive on a button or link for hover, and
+   aria-pressed="true" or aria-current="true" for the selected state. Works in light and dark
+   because --parenting changes with the theme. */
+.item-box {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--parenting) 6%, var(--bg));
+  border: 1px solid color-mix(in oklab, var(--parenting) 20%, var(--border));
+  border-radius: var(--radius-card);
+}
+
+.item-box--interactive {
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.item-box--interactive:hover,
+.item-box[aria-pressed="true"],
+.item-box[aria-current="true"] {
+  background: color-mix(in oklab, var(--parenting) 12%, var(--bg));
+  border-color: color-mix(in oklab, var(--parenting) 34%, var(--border));
+}
+
+.item-box--interactive:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Back link: small muted link with an arrow, above a page title. */
 .back-link {
   display: inline-flex;
