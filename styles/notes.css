@@ -57,7 +57,7 @@
   --nt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
   --nt-header-h: 44px;
   --nt-sidebar-w: 300px;
-  --nt-radius: var(--radius);
+  --nt-radius: var(--r);
   --nt-radius-lg: 8px;
 }
 

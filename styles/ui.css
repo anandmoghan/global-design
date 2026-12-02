@@ -1,62 +1,85 @@
-/* Shared UI components: buttons, chips, badges, cards, tap feedback, back link.
-   Colours, radii and shadows come from tokens.css. Safe to load next to shell.css:
-   .btn here uses the same base look as the one in shell.css. */
+/* Shared UI components for every site and app. Colours, type, radius and motion come
+   from tokens.css; nothing here hard-codes a colour.
 
-/* Tap feedback: press scale on any control or linked card. */
-.tap,
-.btn,
-.chip {
+   Rules: hairline rules, not cards (cards are for objects: tiles, sheets, devices); one
+   accent (--accent-ink for text, --accent-fill for fills); 2px radius, round only for
+   .led and radio; small-caps tags, no coloured pills; no text highlighting; shadows only
+   on things that float (.sheet, menus).
+
+   Index: base, buttons, segmented, tabs, bottom tab bar, fields, checkbox and radio,
+   switch, range, tags and chips, badges and status, lists, cards, toast, sheet, skeleton,
+   empty, kbd, dated index, timeline, stepper, ruled table, labels, back link. */
+
+/* == Base == */
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+button,
+[role="button"],
+[role="tab"],
+select,
+label,
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"],
+.inp:disabled {
+  cursor: not-allowed;
+}
+
+.tap {
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
-    box-shadow 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
 }
 
-.tap:active,
-.btn:active:not(:disabled),
-.chip:active:not(:disabled) {
-  transform: scale(0.97);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Buttons: a link or button that should read as a button. 44px tap target. */
+/* == Buttons == */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
-  min-height: var(--tap);
-  padding: 0.5em 1.1em;
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--fg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  gap: var(--s-2);
+  min-height: 2.5rem;
+  padding: 0 var(--s-4);
+  font: 600 var(--t-sm)/1 var(--font-sans);
+  color: var(--ink);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r);
   text-decoration: none;
-  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
-.btn:hover {
-  background: var(--subtle);
-  color: var(--fg);
-  text-decoration: none;
-  box-shadow: var(--shadow-card);
+@media (pointer: coarse) {
+  .btn {
+    min-height: var(--tap);
+  }
 }
 
-.btn:focus-visible,
-.chip:focus-visible,
-.card:focus-visible,
-.back-link:focus-visible,
-.tap:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
   opacity: 0.5;
-  cursor: default;
+  transform: none;
   pointer-events: none;
 }
 
@@ -64,220 +87,1109 @@
   flex: none;
 }
 
-/* Primary: foreground on background, inverted. */
 .btn--primary {
-  color: var(--bg);
-  background: var(--fg);
-  border-color: var(--fg);
+  color: var(--on-accent);
+  background: var(--accent-fill);
 }
 
-.btn--primary:hover {
-  color: var(--bg);
-  background: var(--fg);
-  opacity: 0.88;
+.btn--primary:hover:not(:disabled) {
+  color: var(--on-accent);
+  background: color-mix(in srgb, var(--accent-fill) 88%, var(--ink));
 }
 
-/* Outline: transparent fill, visible border. */
-.btn--outline {
-  background: transparent;
-  border-color: var(--fg);
+.btn--secondary {
+  background: var(--surface);
+  border-color: var(--rule-strong);
 }
 
-.btn--outline:hover {
-  background: var(--subtle);
-  box-shadow: none;
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--ink);
 }
 
-/* Ghost: no fill or border until hovered. */
 .btn--ghost {
-  color: var(--muted);
-  background: none;
-  border-color: transparent;
+  color: var(--ink-2);
 }
 
-.btn--ghost:hover {
-  color: var(--fg);
-  box-shadow: none;
+.btn--ghost:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-2);
 }
 
-/* Small: keeps the 44px tap height on touch screens. */
+.btn--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  color: var(--on-danger);
+  background: var(--danger);
+}
+
+.btn--icon {
+  width: 2.5rem;
+  padding: 0;
+}
+
+@media (pointer: coarse) {
+  .btn--icon {
+    width: var(--tap);
+  }
+}
+
 .btn--sm {
-  padding: 0.3em 0.8em;
-  font-size: var(--text-xs);
+  min-height: 2rem;
+  padding: 0 var(--s-3);
+  font-size: 0.82rem;
 }
 
-@media (pointer: fine) {
+@media (pointer: coarse) {
   .btn--sm {
     min-height: 2.25rem;
   }
 }
 
-/* Icon only: square 44px target. */
-.btn--icon {
-  width: var(--tap);
-  padding: 0;
+/* Spinner for a busy button ("Saving..."): put it before the label of a disabled button. */
+.btn-spinner {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-right: var(--s-2);
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
 }
 
-.btn--pill {
-  border-radius: 9999px;
+.btn .btn-spinner,
+.chip .btn-spinner {
+  margin-right: 0;
 }
 
-/* Chip: filter pill. Add .is-active (or aria-pressed="true") for the selected state.
-   The default display sits in :where() so a utility such as Tailwind hidden wins. */
-:where(.chip) {
+@keyframes ui-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* == Segmented control: buttons with aria-pressed or aria-checked == */
+
+.seg {
   display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
 }
 
+.seg > button {
+  min-height: 2.3rem;
+  padding: 0 0.85rem;
+  font: 600 0.84rem var(--font-sans);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.seg > button + button {
+  border-left: 1px solid var(--rule-strong);
+}
+
+.seg > button:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.seg > button[aria-pressed="true"],
+.seg > button[aria-checked="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .seg > button {
+    min-height: var(--tap);
+  }
+}
+
+/* == Tabs: a row of [role=tab] (or buttons with aria-pressed) with an accent underline on the selected one.
+   Scrolls sideways on a phone; the thin themed bar shows there is more. == */
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.tabs [role="tab"],
+.tabs > button {
+  flex: none;
+  min-height: 2.5rem;
+  margin-bottom: -1px;
+  padding: 0 0.9rem;
+  font: 600 var(--t-sm) var(--font-sans);
+  color: var(--ink-3);
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.tabs [role="tab"]:hover,
+.tabs > button:hover {
+  color: var(--ink);
+}
+
+.tabs [role="tab"][aria-selected="true"],
+.tabs > button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent-fill);
+}
+
+@media (pointer: coarse) {
+  .tabs [role="tab"],
+.tabs > button {
+    min-height: var(--tap);
+  }
+}
+
+/* == Bottom tab bar: nav.tbar > ul.tbar__list > li.tbar__item > a|button.tbar__link
+   (aria-current="page" marks the current one with an accent bar on top).
+   Fixed to the bottom; give the page body .with-tab-bar so the last row clears it.
+   .tbar--static keeps it in the flow (demos, previews). == */
+
+.tbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.tbar--static {
+  position: static;
+}
+
+.tbar__list {
+  display: flex;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tbar__item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tbar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: var(--tabbar-height);
+  padding: 0.35rem 0.125rem;
+  font: 600 0.7rem/1.2 var(--font-sans);
+  color: var(--ink-3);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  box-shadow: inset 0 2px 0 transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.tbar__link:hover {
+  color: var(--ink);
+}
+
+.tbar__link[aria-current="page"] {
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--accent-fill);
+}
+
+.tbar__link[aria-current="page"] .tbar__icon {
+  color: var(--accent-ink);
+}
+
+.tbar__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+}
+
+.tbar__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unread marker on a tab icon. */
+.tbar__dot {
+  position: absolute;
+  top: -0.1rem;
+  right: -0.45rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent-fill);
+  border-radius: 50%;
+}
+
+/* More than five tabs: smaller labels so they still fit at 390px. */
+.tbar--dense .tbar__link {
+  font-size: 0.66rem;
+}
+
+.with-tab-bar {
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--s-4));
+}
+
+/* == Fields: .field wraps a label (.fl), a control (.inp) and optional .hint or .err.
+   .inp is the text input, select.inp and textarea.inp. 16px text so iOS does not zoom. == */
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field .fl {
+  font: 600 0.82rem var(--font-sans);
+  color: var(--ink);
+}
+
+.field .hint,
+.field .err {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.field .hint {
+  color: var(--ink-3);
+}
+
+.field .err {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--danger);
+}
+
+.inp {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem 0.7rem;
+  font: 400 var(--t-md)/1.4 var(--font-sans);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
+  transition: border-color var(--dur) var(--ease);
+}
+
+@media (pointer: coarse) {
+  .inp {
+    height: var(--tap);
+  }
+}
+
+.inp:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.inp::placeholder {
+  color: var(--ink-3);
+}
+
+.inp:focus-visible {
+  border-color: var(--accent-ink);
+  outline-offset: 0;
+}
+
+.inp:disabled {
+  opacity: 0.6;
+}
+
+.inp[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.inp--sm {
+  height: 2rem;
+  padding: 0.2rem 0.6rem;
+  font-size: var(--t-sm);
+}
+
+textarea.inp {
+  height: auto;
+  min-height: 5rem;
+  resize: vertical;
+}
+
+select.inp {
+  padding-right: 2rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+    linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 1.1rem) 55%, calc(100% - 0.8rem) 55%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+
+/* iOS Safari gives date and time inputs an intrinsic min width and collapses an empty one. */
+input[type="time"].inp,
+input[type="date"].inp,
+input[type="datetime-local"].inp {
+  min-width: 0;
+  max-width: 100%;
+  appearance: none;
+}
+
+.inp::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* == Checkbox and radio: label.chk > input + text == */
+
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+}
+
+.chk input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--r);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.chk input[type="radio"] {
+  border-radius: 50%;
+}
+
+.chk input:checked {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.chk input[type="checkbox"]::after {
+  content: "";
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px) scale(0);
+  transition: transform var(--dur) var(--ease);
+}
+
+.chk input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) translate(-1px, -1px) scale(1);
+}
+
+.chk input[type="radio"]::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--on-accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform var(--dur) var(--ease);
+}
+
+.chk input[type="radio"]:checked::after {
+  transform: scale(1);
+}
+
+.chk input:disabled {
+  opacity: 0.5;
+}
+
+/* == Switch: <button role="switch" aria-checked class="switch"> == */
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 2.6rem;
+  min-width: 2.6rem;
+  height: 1.4rem;
+  min-height: 1.4rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--r);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.18rem;
+  left: 0.18rem;
+  width: 0.9rem;
+  height: calc(100% - 0.36rem);
+  background: var(--ink-3);
+  border-radius: 1px;
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.switch[aria-checked="true"]::after {
+  background: var(--on-accent);
+  transform: translateX(1.2rem);
+}
+
+.switch:disabled {
+  opacity: 0.5;
+}
+
+/* == Range: <input type="range" class="range"> with style="--p: 40%" for the fill == */
+
+.range {
+  --p: 50%;
+  width: 100%;
+  height: 1.4rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--accent-fill) var(--p), var(--rule-strong) var(--p));
+  border-radius: 1px;
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--accent-fill) var(--p), var(--rule-strong) var(--p));
+  border-radius: 1px;
+}
+
+.range::-webkit-slider-thumb {
+  width: 0.85rem;
+  height: 1.2rem;
+  margin-top: -0.4rem;
+  appearance: none;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  border-radius: var(--r);
+  box-shadow: 0 0 0 1px var(--ink);
+  transition: transform var(--dur) var(--ease);
+}
+
+.range::-moz-range-thumb {
+  width: 0.85rem;
+  height: 1.2rem;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  border-radius: var(--r);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.range:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.range:disabled {
+  opacity: 0.4;
+}
+
+.range:focus-visible {
+  outline-offset: 4px;
+}
+
+/* == Tags and chips: small caps, no coloured pills == */
+
+.tag {
+  font: 600 0.85rem/1.3 var(--font-sans);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.tag + .tag::before {
+  content: "\00b7";
+  margin-right: 0.6rem;
+  color: var(--rule-strong);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
+
+/* Chip: a filter or option button in small caps. Selected: aria-pressed="true" or .is-active. */
 .chip {
+  display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  min-height: var(--tap);
-  padding: 0.3em 0.9em;
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--muted);
+  min-height: 2rem;
+  padding: 0.25rem 0.6rem;
+  font: 600 0.85rem/1.25 var(--font-sans);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9999px;
-  cursor: pointer;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
 .chip:hover {
-  color: var(--fg);
-  background: var(--subtle);
+  border-color: var(--ink-3);
 }
 
-.chip.is-active,
-.chip[aria-pressed="true"] {
-  color: var(--bg);
-  background: var(--fg);
-  border-color: var(--fg);
+.chip[aria-pressed="true"],
+.chip.is-active {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--ink);
 }
 
-/* Count shown inside a chip. */
 .chip__count {
-  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-variant-caps: normal;
   font-variant-numeric: tabular-nums;
-  opacity: 0.7;
+  letter-spacing: 0;
+  color: var(--ink-3);
 }
 
-/* Badge: soft pill tinted from its own text colour. Tones set the colour. */
+.chip--sm {
+  min-height: 1.75rem;
+  padding: 0.15rem 0.5rem;
+}
+
+/* == Badge: status only. Mono small caps in a hairline box. == */
+
 .badge {
+  display: inline-block;
+  padding: 0.3rem 0.45rem;
+  font: 500 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
+}
+
+.badge--ok {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.badge--bad {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* == LED and status: a dot that lights in the accent (.led--on) or the danger colour == */
+
+.led {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--rule-strong);
+  border-radius: 50%;
+  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.led--on {
+  background: var(--accent-fill);
+  box-shadow: var(--led-glow);
+}
+
+.led--bad {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 16%, transparent);
+}
+
+.st {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  padding: 0.15em 0.65em;
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: nowrap;
-  color: var(--muted);
-  background: color-mix(in srgb, currentColor 13%, transparent);
-  border-radius: 9999px;
+  gap: 0.5rem;
+  font-size: 0.88rem;
 }
 
-.badge--accent { color: var(--accent); }
-.badge--warn { color: var(--warn); }
-.badge--muted { color: var(--muted); }
-.badge--fg { color: var(--fg); }
+/* == Lists: rows separated by hairlines. The default list. ==
+   Each li is a row; put a link or button inside for a clickable row. */
 
-/* Card: raised surface. Use on a link (a.card) for the hover lift.
-   The default display sits in :where() so a utility such as Tailwind flex on the same
-   element wins whatever the stylesheet order. */
+.list-ruled {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.list-ruled > li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* == Card: only for objects (a tile, a device, a photo, a thing that opens as a sheet).
+   Flat: one hairline, no shadow, no lift. A linked card darkens its border on hover. ==
+   The default display sits in :where() so a utility such as Tailwind flex wins. */
+
 :where(.card) {
   display: block;
 }
 
 .card {
-  padding: var(--space-5);
-  color: var(--fg);
+  padding: var(--s-4);
+  color: var(--ink);
   background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
   text-decoration: none;
 }
 
 a.card,
 button.card {
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 a.card:hover,
 button.card:hover {
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-1px);
+  border-color: var(--ink-3);
 }
 
-a.card:active,
-button.card:active {
-  transform: scale(0.98);
+/* Flush: no padding, clipped corners, for a card that holds an image, a list or a table.
+   The clip sits at zero specificity so an overflow utility wins. */
+.card--flush {
+  padding: 0;
 }
 
-/* Item box: a list item (asset, holding, account) with a faint chestnut tint from --parenting,
-   so rows read as items on the page. Add --interactive on a button or link for hover, and
-   aria-pressed="true" or aria-current="true" for the selected state. Works in light and dark
-   because --parenting changes with the theme. */
-.item-box {
-  color: var(--fg);
-  background: color-mix(in oklab, var(--parenting) 6%, var(--bg));
-  border: 1px solid color-mix(in oklab, var(--parenting) 20%, var(--border));
-  border-radius: var(--radius-card);
+:where(.card--flush) {
+  overflow: hidden;
 }
 
-.item-box--interactive {
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+.card--compact {
+  padding: var(--s-3) var(--s-4);
 }
 
-.item-box--interactive:hover,
-.item-box[aria-pressed="true"],
-.item-box[aria-current="true"] {
-  background: color-mix(in oklab, var(--parenting) 12%, var(--bg));
-  border-color: color-mix(in oklab, var(--parenting) 34%, var(--border));
+/* == Toast: a dark strip that rises in; put a .led inside for a status dot == */
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0.7rem var(--s-4);
+  font-size: 0.9rem;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-float);
+  animation: ui-rise var(--dur) var(--ease);
 }
 
-.item-box--interactive:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.toast .led {
+  background: var(--paper);
+  box-shadow: none;
 }
 
-/* Back link: small muted link with an arrow, above a page title. */
+.toast[hidden] {
+  display: none;
+}
+
+@keyframes ui-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* == Sheet and scrim: .scrim dims the page, .sheet slides up from the bottom == */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--scrim);
+  animation: ui-fade var(--dur) var(--ease);
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  max-height: 85dvh;
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--ink);
+  box-shadow: var(--shadow-float);
+  animation: ui-slide var(--dur) var(--ease);
+}
+
+.sheet h3 {
+  margin: 0 0 0.3rem;
+  font: 400 var(--t-lg)/1.25 var(--font-serif);
+}
+
+@keyframes ui-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ui-slide {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* == Skeleton: .skel is one shimmering block (size it with width and height utilities);
+   .skel-rows is a stack of three text-like bars. Shape it like the content it stands for. == */
+
+.skel {
+  display: block;
+  height: 0.9rem;
+  background: linear-gradient(90deg, var(--rule) 0%, var(--surface-2) 50%, var(--rule) 100%);
+  background-size: 200% 100%;
+  border-radius: var(--r);
+  animation: ui-shimmer 1.6s linear infinite;
+}
+
+.skel-rows {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.skel-rows > .skel:nth-child(2) { width: 80%; }
+.skel-rows > .skel:nth-child(3) { width: 55%; }
+
+@keyframes ui-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* == Empty state: shown only after loading finishes with nothing to show == */
+
+.empty {
+  padding: var(--s-5) var(--s-4);
+  text-align: center;
+  border: 1px dashed var(--rule-strong);
+}
+
+.empty h3 {
+  margin: 0 0 0.25rem;
+  font: 400 var(--t-lg)/1.25 var(--font-serif);
+}
+
+.empty p {
+  margin: 0 0 var(--s-3);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+/* == Keyboard key == */
+
+.kbd {
+  padding: 0 0.3rem;
+  font: 500 0.72rem var(--font-mono);
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r);
+}
+
+/* == Dated index: ul.idx > li (time + h3 title + p.ex excerpt). The date sits in a mono
+   column, the title in serif. The whole title is the link. == */
+
+.idx {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.idx > li {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: 0 var(--s-4);
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.idx time {
+  font: 400 0.75rem/2.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.idx h3 {
+  margin: 0;
+  font: 400 1.28rem/1.25 var(--font-serif);
+  letter-spacing: -0.005em;
+}
+
+.idx h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.idx h3 a:hover {
+  text-decoration: underline;
+}
+
+.idx .ex {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+/* == Timeline: ol.timeline > li (time, b title, span detail). A spine on the left; li.done
+   has a filled dot, li.now the accent dot with a glow. == */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.42rem;
+  width: 2px;
+  background: var(--rule-strong);
+}
+
+.timeline > li {
+  position: relative;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  left: -1.5rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--paper);
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+}
+
+.timeline > li.done::before {
+  background: var(--ink-3);
+}
+
+.timeline > li.now::before {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  box-shadow: var(--led-glow);
+}
+
+.timeline time {
+  font: 400 0.75rem var(--font-mono);
+  color: var(--ink-3);
+}
+
+.timeline b {
+  display: block;
+  font: 400 1.15rem/1.3 var(--font-serif);
+}
+
+.timeline span {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+/* == Stepper: ol.stepper > li, one per stage; li.done, li.cur. One continuous line with the
+   dots centred on it; the labels always stay readable (they wrap to two lines instead of
+   disappearing). Set --n on the list for a count other than five. == */
+
+.stepper {
+  --n: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.stepper > li {
+  position: relative;
+  padding-top: 1.35rem;
+  font: 500 0.64rem/1.25 var(--font-mono);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* The line runs from the middle of the first dot to the middle of the last. */
+.stepper > li::before {
+  content: "";
+  position: absolute;
+  top: 0.29rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--rule-strong);
+}
+
+.stepper > li:first-child::before {
+  left: 50%;
+}
+
+.stepper > li:last-child::before {
+  right: 50%;
+}
+
+.stepper > li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--paper);
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+}
+
+.stepper > li.done {
+  color: var(--ink-2);
+}
+
+.stepper > li.done::before {
+  background: var(--ink);
+}
+
+.stepper > li.done::after {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.stepper > li.cur {
+  color: var(--ink);
+}
+
+.stepper > li.cur::after {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+/* == Ruled table: table.rt (wrap in div.rt-wrap on a phone). Right-align figures with .num. == */
+
+.rt-wrap {
+  overflow-x: auto;
+}
+
+.rt {
+  width: 100%;
+  font-size: 0.9rem;
+  border-collapse: collapse;
+}
+
+.rt th {
+  padding: 0.45rem var(--s-4) 0.45rem 0;
+  font: 500 0.7rem/1.3 var(--font-mono);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--ink);
+}
+
+.rt td {
+  padding: 0.55rem var(--s-4) 0.55rem 0;
+  vertical-align: top;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.rt td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rt .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rt th.num {
+  text-align: right;
+}
+
+/* == Label: mono uppercase caption == */
+
+.lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font: 500 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* == Back link: small muted link with an arrow, above a page title == */
+
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
   min-height: var(--tap);
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--muted);
+  font: 600 var(--t-sm) var(--font-sans);
+  color: var(--ink-3);
   text-decoration: none;
 }
 
 .back-link:hover {
-  color: var(--fg);
+  color: var(--ink);
 }
 
+/* == Reduced motion: no transitions or animation; the skeleton stays a flat bar == */
+
 @media (prefers-reduced-motion: reduce) {
-  .tap,
-  .btn,
-  .chip,
-  a.card,
-  button.card {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 
-  .tap:active,
-  .btn:active:not(:disabled),
-  .chip:active:not(:disabled),
-  a.card:active,
-  button.card:active,
-  a.card:hover,
-  button.card:hover {
+  .skel {
+    background: var(--rule);
+  }
+
+  .btn:active:not(:disabled) {
     transform: none;
   }
 }
@@ -285,12 +1197,10 @@ button.card:active {
 @media print {
   .btn,
   .chip,
-  .back-link {
+  .back-link,
+  .tbar,
+  .toast,
+  .scrim {
     display: none;
-  }
-
-  .card {
-    box-shadow: none;
-    border-color: #999999;
   }
 }
