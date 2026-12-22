@@ -1,6 +1,6 @@
 {
   "name": "@anandmoghan/global-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared design system for anandmoghan.me: styles, fonts and React components",
   "private": true,
   "type": "module",
