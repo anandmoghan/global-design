@@ -1,0 +1,22 @@
+{
+  "name": "@anandmoghan/global-design",
+  "version": "1.0.0",
+  "description": "Shared design system for anandmoghan.me: styles, fonts and React components",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./react": "./react/index.ts",
+    "./styles/*": "./styles/*",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "copy-design-assets": "scripts/copy-assets.mjs"
+  },
+  "files": ["fonts", "react", "scripts/copy-assets.mjs", "styles"],
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19",
+    "react-dom": ">=19"
+  }
+}
