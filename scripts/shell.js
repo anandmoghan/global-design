@@ -140,10 +140,21 @@
     });
   }
 
+  /* Print buttons, and /all?print, which opens the print dialog once fonts are ready. */
+  function initPrint() {
+    document.querySelectorAll("[data-print]").forEach(function (button) {
+      button.addEventListener("click", function () { window.print(); });
+    });
+    if (new URLSearchParams(window.location.search).has("print")) {
+      document.fonts.ready.then(function () { window.print(); });
+    }
+  }
+
   function init() {
     initTheme();
     initScrollspy();
     initDrawer();
+    initPrint();
   }
 
   if (document.readyState === "loading") {

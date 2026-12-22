@@ -3,7 +3,14 @@
 
 @page {
   size: A4 portrait;
-  margin: 18mm 16mm;
+  margin: 16mm 16mm 18mm;
+
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: sans-serif;
+    font-size: 8pt;
+    color: #666666;
+  }
 }
 
 @media print {
@@ -59,27 +66,85 @@
     width: auto !important;
   }
 
+  /* A heading never ends a page, and the line that introduces a block stays with it.
+     A long lead-in paragraph may still split (orphans and widows keep three lines together),
+     so it never drags the whole chain to the next page. */
   .prose h1,
   .prose h2,
   .prose h3,
-  .prose h4 { break-after: avoid; }
-
-  .break-before { break-before: page; }
-
-  table,
-  figure,
-  .callout,
-  .table-wrap,
-  pre,
-  blockquote,
-  details {
+  .prose h4,
+  .prose .chapter-head {
+    break-after: avoid;
     break-inside: avoid;
   }
 
+  .prose p:has(+ .table-wrap),
+  .prose p:has(+ ul),
+  .prose p:has(+ ol),
+  .prose p:has(+ .katex-display) {
+    break-after: avoid;
+  }
+
+  .break-before { break-before: page; }
+
+  /* Short blocks stay whole. Long callouts, list items, tables, code and answers may continue
+     on the next page, so they never leave a large gap; a split table repeats its header row. */
+  figure,
+  .callout:not(:has(li:nth-child(4), p ~ p ~ p, table)),
+  blockquote,
+  .katex-display,
+  .prose tr,
+  .table-wrap:not(:has(tbody tr:nth-child(4))),
+  .prose details:not(:has(li:nth-child(9))) {
+    break-inside: avoid;
+  }
+
+  .prose thead { display: table-header-group; }
+  .prose tbody tr:first-child { break-after: avoid; }
+  .prose tbody tr:last-child { break-before: avoid; }
+  .prose summary { break-after: avoid; }
+
   .table-wrap {
     overflow: visible;
-    border: 1px solid var(--rule);
+    border: 0;
+    border-radius: 0;
   }
+
+  /* Borders sit on the cells: a border on the wrapper would draw an empty strip
+     at the foot of the page wherever a table splits. */
+  .prose .table-wrap table { border-collapse: collapse; width: calc(100% - 1pt); }
+
+  .prose .table-wrap table tr > th,
+  .prose .table-wrap table tr > td,
+  .prose .table-wrap table tr:last-child > td {
+    border: 0.5pt solid var(--rule);
+    padding: 3.5pt 6pt;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  /* Sections are separated by space, so no rule is left alone at the top of a page. */
+  .content section + section { margin-top: 14pt; }
+
+  .content section + section > h2:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .prose h2 { margin: 0 0 5pt; }
+  .prose h3 { margin: 11pt 0 4pt; }
+  .prose p,
+  .prose ul,
+  .prose ol,
+  .prose .callout,
+  .prose details { margin-bottom: 6pt; }
+  .prose .table-wrap { margin-bottom: 9pt; }
+  .prose .katex-display { margin: 6pt 0; }
+  .prose .chapter + .chapter { margin-top: 24pt; }
+  /* Figures stay whole, so a compact frame and a height cap keep the gap before one small. */
+  .prose figure.diagram { margin: 6pt 0 8pt; padding: 6pt 8pt; }
+  .prose figure.diagram svg { max-height: 62mm; }
+  .prose figcaption { margin-top: 3pt; line-height: 1.35; }
 
   .table-wrap table {
     min-width: 0 !important;
@@ -100,9 +165,14 @@
     text-decoration: none;
   }
 
-  .prose details > * {
+  /* Closed answers print open. */
+  .prose details::details-content {
     display: block;
+    content-visibility: visible;
+    block-size: auto;
   }
+
+  .prose summary { min-height: 0; padding: 0.4em 0; }
 
   .prose summary::before {
     display: none;
@@ -113,6 +183,14 @@
     background: #ffffff;
     border: 1px solid #333333;
     border-left-width: 4px;
+    /* A split callout is bordered and padded on both pages. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .callout__title,
+  .callout > strong:first-child {
+    break-after: avoid;
   }
 
   .callout__title,
